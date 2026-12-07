@@ -1,0 +1,53 @@
+import type { Metadata } from "next";
+import "../index.css";
+
+export const metadata: Metadata = {
+  metadataBase: new URL("http://localhost:3000"),
+  title: "Crimson Ledger Free - Local Fintech Receipt Studio",
+  description: "Free, offline-ready receipt studio for generating unlimited fintech slips with zero login required.",
+  openGraph: {
+    title: "Crimson Ledger Free - Local Fintech Receipt Studio",
+    description: "Create, customize, and export unlimited fintech receipts locally with zero login.",
+    siteName: "Crimson Ledger Free",
+    images: [
+      {
+        url: "/og-image.webp",
+        width: 1200,
+        height: 630,
+        alt: "Crimson Ledger Preview",
+      },
+    ],
+    type: "website",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Crimson Ledger Free - Local Fintech Receipt Studio",
+    description: "Create, customize, and export unlimited fintech receipts locally with zero login.",
+    images: ["/og-image.webp"],
+  },
+};
+
+export default function RootLayout({
+  children,
+}: Readonly<{
+  children: React.ReactNode;
+}>) {
+  return (
+    <html lang="en">
+      <head>
+        <link
+          href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+          rel="stylesheet"
+        />
+        <link rel="icon" type="image/svg+xml" href="/icon.svg" />
+        <link rel="icon" href="/favicon.ico" sizes="any" />
+        <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+        <link rel="manifest" href="/manifest.json" />
+        <meta name="theme-color" content="#84142D" />
+        <meta name="apple-mobile-web-app-capable" content="yes" />
+        <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+      </head>
+      <body>{children}</body>
+    </html>
+  );
+}
